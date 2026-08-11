@@ -1,0 +1,265 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+:root {
+	--paper: #f7f7f2;
+	--paper-raised: #ffffff;
+	--ink: #12131a;
+	--muted: #575965;
+	--line: #c7c8cb;
+	--blue: #173df5;
+	--blue-deep: #0c27b8;
+	--ice: #dceaff;
+	--coral: #ff9a90;
+	--display: "Anybody", "Arial Narrow", sans-serif;
+	--body: "IBM Plex Sans", Arial, sans-serif;
+	--gutter: clamp(1rem, 3vw, 3.5rem);
+	--radius-sm: 0.75rem;
+	--radius-md: 1.5rem;
+	--radius-stage: clamp(2rem, 5vw, 5rem);
+	--shadow: 0 1.5rem 4rem rgb(18 19 26 / 0.14);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--paper);
+	color: var(--ink);
+	scroll-behavior: smooth;
+	scroll-padding-top: 7rem;
+}
+
+body {
+	margin: 0;
+	background: var(--paper);
+	font-family: var(--body);
+	font-size: 1rem;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+	overflow-x: clip;
+}
+
+body:has(dialog[open]) {
+	overflow: hidden;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+button,
+a {
+	-webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+textarea,
+select {
+	font: inherit;
+}
+
+button {
+	color: inherit;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+::selection {
+	background: var(--coral);
+	color: var(--ink);
+}
+
+.skip-link {
+	position: fixed;
+	top: 0.75rem;
+	left: 0.75rem;
+	z-index: 1000;
+	padding: 0.8rem 1rem;
+	background: var(--ink);
+	color: white;
+	transform: translateY(-160%);
+	transition: transform 180ms ease;
+}
+
+.skip-link:focus {
+	transform: translateY(0);
+}
+
+:focus-visible {
+	outline: 3px solid var(--ink);
+	outline-offset: 4px;
+	box-shadow: 0 0 0 7px var(--paper-raised);
+}
+
+.container {
+	width: min(100%, 96rem);
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+}
+
+.display {
+	font-family: var(--display);
+	font-stretch: 80%;
+	font-weight: 500;
+	letter-spacing: -0.055em;
+	line-height: 0.9;
+}
+
+.section-heading {
+	max-width: 13ch;
+	margin: 0;
+	font-family: var(--display);
+	font-size: clamp(3.1rem, 8vw, 8.5rem);
+	font-stretch: 72%;
+	font-weight: 520;
+	letter-spacing: -0.065em;
+	line-height: 0.88;
+}
+
+.section-heading em {
+	color: var(--blue);
+	font-style: normal;
+}
+
+.section-intro {
+	max-width: 35rem;
+	margin: 1.5rem 0 0;
+	color: var(--muted);
+	font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+
+.section-label {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 0 0 1.5rem;
+	color: var(--blue);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.13em;
+	text-transform: uppercase;
+}
+
+.section-label::after {
+	width: min(12rem, 25vw);
+	height: 1px;
+	background: currentColor;
+	content: "";
+}
+
+.button {
+	display: inline-flex;
+	min-height: 3.25rem;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	padding: 0.8rem 1.2rem;
+	border: 1px solid var(--ink);
+	border-radius: 0;
+	background: transparent;
+	font-size: 0.95rem;
+	font-weight: 500;
+	line-height: 1;
+	transition: color 180ms ease, background 180ms ease, border-color 180ms ease,
+		transform 180ms ease;
+}
+
+.button::after {
+	content: "↗";
+	font-size: 1.2em;
+	transition: transform 180ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+	background: var(--ink);
+	color: white;
+}
+
+.button:hover::after,
+.button:focus-visible::after {
+	transform: translate(0.2rem, -0.2rem);
+}
+
+.button--primary {
+	border-color: var(--blue);
+	background: var(--blue);
+	color: white;
+}
+
+.button--primary:hover,
+.button--primary:focus-visible {
+	border-color: var(--blue-deep);
+	background: var(--blue-deep);
+}
+
+.button--coral {
+	border-color: var(--coral);
+	background: var(--coral);
+	color: var(--ink);
+}
+
+.button--coral:hover,
+.button--coral:focus-visible {
+	border-color: white;
+	background: white;
+	color: var(--ink);
+}
+
+[data-reveal] {
+	will-change: transform, opacity;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+@media (max-width: 47.99rem) {
+	html {
+		scroll-padding-top: 5rem;
+	}
+
+	.section-heading {
+		font-size: clamp(3rem, 15vw, 5.25rem);
+		line-height: 0.91;
+	}
+
+	.button {
+		min-height: 3.5rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+
+	[data-reveal] {
+		opacity: 1 !important;
+		transform: none !important;
+	}
+}
